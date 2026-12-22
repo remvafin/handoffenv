@@ -1,0 +1,17 @@
+name: Scanner bug
+description: Report a false positive, false negative, or crash.
+body:
+  - type: textarea
+    attributes:
+      label: Minimal example
+      description: Use fake names and values. Never include credentials or your real .env.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: HandoffEnv version and Python version

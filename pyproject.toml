@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "handoffenv"
+version = "0.1.0"
+description = "Catch undocumented environment variables before deployment."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Rem Vafin"}]
+license-files = ["LICENSE"]
+keywords = ["dotenv", "environment", "ci", "developer-tools", "configuration"]
+dependencies = []
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Quality Assurance",
+]
+[project.scripts]
+handoffenv = "handoffenv.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
