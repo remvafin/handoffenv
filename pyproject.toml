@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "handoffenv"
-version = "0.1.0"
-description = "Catch undocumented environment variables before deployment."
+version = "0.2.0"
+description = "Evidence-based configuration handoffs for AI coding agents and developers."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
@@ -19,6 +19,10 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Topic :: Software Development :: Quality Assurance",
 ]
+[project.urls]
+Homepage = "https://github.com/remvafin/handoffenv"
+Issues = "https://github.com/remvafin/handoffenv/issues"
+
 [project.scripts]
 handoffenv = "handoffenv.cli:main"
 

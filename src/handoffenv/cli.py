@@ -9,19 +9,20 @@ from pathlib import Path
 import sys
 from . import __version__
 from .core import scan, documented_keys
+from .audit import audit, display
 
 BUILTINS = ["NODE_ENV", "MODE", "DEV", "PROD", "SSR", "BASE_URL"]
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="handoffenv", description="Find environment variables missing from your documented config.")
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
-    for command in ["check", "template"]:
-        p = sub.add_parser(command, help="check code against .env.example" if command == "check" else "print a blank template")
+    for command in ["check", "template", "audit"]:
+        p = sub.add_parser(command, help={"check":"check code against .env.example", "template":"print a blank template", "audit":"generate a structured configuration handoff report"}[command])
         p.add_argument("root", nargs="?", default=".", help="project directory")
         p.add_argument("--exclude", action="append", default=[], metavar="GLOB")
         p.add_argument("--ignore", action="append", default=[], metavar="KEY_OR_GLOB")
         p.add_argument("--include-builtins", action="store_true")
-        if command == "check":
+        if command in {"check", "audit"}:
             p.add_argument("--example", default=".env.example", help="template path, relative to project directory")
             p.add_argument("--format", choices=["text", "json", "markdown"], default="text")
             p.add_argument("--strict", action="store_true", help="also fail on unused keys and incomplete scan")
@@ -33,6 +34,10 @@ def main(argv=None):
     uses, warnings = scan(root, args.exclude)
     ignored = args.ignore + ([] if args.include_builtins else BUILTINS)
     is_ignored = lambda key: any(fnmatchcase(key, pattern) for pattern in ignored)
+    if args.command == "audit":
+        report, code = audit(root, uses, warnings, example_name=args.example, ignore=is_ignored, strict=args.strict)
+        display(report, args.format)
+        return code
     uses = [u for u in uses if not is_ignored(u.name)]
     names = {u.name for u in uses}
     if args.command == "template":

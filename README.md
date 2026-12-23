@@ -1,6 +1,8 @@
 # HandoffEnv
 
-**Catch missing environment-variable documentation before the next deploy.**
+**The configuration handoff for AI-generated apps.**
+
+Turn static configuration findings into a precise, reviewable handoff for your coding agent — without exposing secret values.
 
 A local, dependency-free CLI for Python, JS/TS and Docker Compose projects.
 When someone adds `process.env.DATABASE_URL` but forgets to update
@@ -13,6 +15,48 @@ HandoffEnv: 3 referenced keys; 2 missing, 1 not found, 0 duplicates.
   MISSING QUEUE_NAME — worker.py:3
   NOT FOUND OLD_API_KEY
 ```
+
+## Connect your coding agent
+
+Review the [Agent Skill](skills/handoffenv/SKILL.md) before installing it.
+
+```sh
+npx skills add remvafin/handoffenv --skill handoffenv
+```
+
+Requires a compatible coding agent and the skills CLI. To run the checker
+directly from the published Git tag without registering a package:
+
+```sh
+uvx --from git+https://github.com/remvafin/handoffenv@v0.2.0 handoffenv audit .
+```
+
+Requires uv and network access for the initial download.
+
+## A reviewable AI handoff
+
+```sh
+handoffenv audit examples/agent-handoff
+handoffenv audit . --format json
+handoffenv audit . --format markdown
+```
+
+The audit emits a versioned JSON schema, actionable finding codes, relative
+source locations, counts separated into documentation blockers and review
+items, and blank template additions. It also checks potentially sensitive names
+with Next.js/Vite public prefixes and lists tracked .env file paths when the
+scan root is the Git repository root. It never reads actual .env files during
+normal auditing, never writes a fix, and never outputs assignment values.
+Use a coding agent to review and apply the suggested blank additions with your
+approval, then run the audit again.
+
+A public-prefix finding is a **heuristic** about a name, not confirmation of
+a real leak. A tracked env file can be legitimate test configuration. A
+no-findings status means only that supported checks found nothing; it does
+not verify credentials, deployment settings, connectivity or runtime security.
+
+The audit returns 1 for documentation blockers, or review findings in
+strict mode. Its JSON output is intended for automation and agent handoffs.
 
 ## Try it locally
 
